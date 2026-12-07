@@ -9,7 +9,7 @@
     "lint": "biome check .",
     "test": "TRUSTLINE_BASE_URL= vitest --run src/test/unit.test.ts",
     "test:live": "vitest --run src/test/live.test.ts --testTimeout=120000",
-    "validate": "zapier-platform validate --without-style",
+    "validate": "npx -y -p zapier-platform-cli@19 zapier-platform validate --without-style",
     "check": "npm run -s typecheck && npm run -s lint && npm test"
   },
   "dependencies": {

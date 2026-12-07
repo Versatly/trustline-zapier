@@ -9,4 +9,4 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run check
-      - run: npx zapier-platform validate --without-style
+      - run: npx -y -p zapier-platform-cli@19 zapier-platform validate --without-style
