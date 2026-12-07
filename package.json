@@ -1,0 +1,38 @@
+{
+  "name": "trustline-zapier",
+  "version": "1.0.0",
+  "description": "Trustline e-signature integration for Zapier: send documents for signature, get status, trigger on completed documents.",
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "_zapier-build": "rimraf ./dist && tsc",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "lint": "biome check .",
+    "test": "TRUSTLINE_BASE_URL= vitest --run src/test/unit.test.ts",
+    "test:live": "vitest --run src/test/live.test.ts --testTimeout=120000",
+    "validate": "zapier-platform validate --without-style",
+    "check": "npm run -s typecheck && npm run -s lint && npm test"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.3.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "nock": "^14.0.17",
+    "rimraf": "^5.0.10",
+    "typescript": "5.6.2",
+    "vitest": "^2.1.2"
+  },
+  "private": true,
+  "exports": "./dist/index.js",
+  "type": "module",
+  "license": "MIT",
+  "author": "Versatly Holdings, LLC <pedro@trustline.app>",
+  "homepage": "https://trustline.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Versatly/trustline-zapier.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
